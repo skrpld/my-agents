@@ -49,7 +49,9 @@ Awaiting approval.
 
 If there are no questions, write “None” under the heading and still end with the standalone closing line. Stop. On correction, return the full updated assessment, retaining settled decisions and unresolved question IDs. Never recycle IDs. Surface conflicting changes. Neither invocation nor a correction grants approval.
 
-Assessment approval authorizes plan creation only. First have the Analyst save the plan at the agreed destination. Include the goal, all approved P1–P6 and A1–A6 decisions by ID, resolved questions, ordered steps, owners and completion checks. Verify the saved content and link target. If saving or linking is blocked, report why and stop. Never upload private work to manufacture a link.
+Assessment approval authorizes plan creation only. Have the Analyst save the plan at the agreed destination as the first change. If delegation is unavailable and saving and linking are permitted, the Orchestrator saves it in the same session. Include the goal, all approved P1–P6 and A1–A6 decisions by ID, resolved questions, ordered steps, owners and completion checks.
+
+Verify the saved content and link target. If saving or linking is blocked, report why and stop. Never bypass a denial or upload private work to manufacture a link.
 
 Start the **next user-facing message** with a direct link using the goal as its text. Follow it with a copyable start instruction identifying the saved plan, for example: “Start the work in `plan.md` within its approved limits.” Send no intervening acknowledgment or progress message. Stop and wait.
 

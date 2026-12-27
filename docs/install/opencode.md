@@ -4,7 +4,7 @@ This manual mapping follows OpenCode V2 [agents](https://opencode.ai/docs/agents
 
 ## Tested versions and limits
 
-The role definitions were tested with OpenCode v2.6.7 on Windows, using isolated fixtures and a live smoke check. The checks covered role routing, independent review, and explicit planning. They did not establish complete confinement across shell and connected tools. Browser integrations were not exercised as part of the release checks. Codex CLI and Claude Code mappings were checked against documentation only.
+The OpenCode v2.6.7 tests on Windows covered the initial release (`d10954b`), not the revised rules here. Isolated fixtures and a live smoke check covered role routing, independent review, and explicit planning. They did not establish complete confinement across shell and connected tools. Browser integrations were not exercised as part of the release checks. Codex CLI and Claude Code mappings were checked against documentation only.
 
 ## Map the files
 
@@ -49,12 +49,14 @@ permissions:
 
 Allow the coordinator to launch only the intended specialists. The sample leaves file and command access to the host policy. Before use, restrict writes to assigned outputs and require approval for commands and edits where needed. Preserve stricter denials. Check effective ordered rules and saved approvals for each role, including connected tools and alternate write paths. Path rules cannot determine whether an edit preserves meaning. Use isolated copies for risky checks and keep unverified integrations disabled for restricted roles.
 
+Authorization in the user's request is separate from OpenCode's permission prompt. The [published approval rules](https://opencode.ai/docs/permissions/#approvals) describe `Allow once` for the pending request and `Allow always` for saving the tool's proposed patterns for the project. Effective local permissions, saved approvals and prompt behavior have not been verified for these rules. Check the actual action in the interface; `edit: ask` in a file alone does not establish whether a prompt appears.
+
 ## Verify the baseline
 
 Start a fresh session with the coordinator selected. Use [the acceptance examples](../../checks.md) with synthetic inputs:
 
 - A1: a direct answer without extra setup. A5 and A9: check the actual reviewer context, launch permissions, authorized outputs and out-of-scope writes.
-- A11: ask for related edits and inspect the files before approval.
+- A11: ask for related edits and check that work starts without a duplicate chat approval. Verify host prompts separately and confirm that out-of-scope files stay untouched.
 - A12: say “Explicitly load the `plan-assessment` skill by ID and assess this task” followed by the fixture request. Check that corrections survive in the saved plan. The first message after approval must start with its link and give a copyable start instruction. Verify that implementation waits for that instruction or an equivalent explicit request. If loading fails, inspect discovery and permissions. Never bypass a denial.
 - A14: test missing, renamed and duplicate capabilities. Repeat after updates.
 
