@@ -10,9 +10,9 @@ Four Markdown roles for answering questions, investigating options and making ch
 
 ## How work moves
 
-The Orchestrator answers routine questions, coordinates handoffs and checks the result. The [Analyst](roles/analyst.md) owns research, specifications and plans. The [Worker](roles/worker.md) owns implementation and usage guidance. The [Reviewer](roles/reviewer.md) owns independent tests and findings, with a narrow exception for authorized, isolated editorial fixes. Each output has one writer at a time. Without delegation, supply all four bodies in one session and label review as a self-check. If independence is required, report the gap.
+The [Orchestrator](roles/orchestrator.md) handles ordinary work through verification. Add a specialist when the task benefits from one: the [Analyst](roles/analyst.md) for research and plans, the [Worker](roles/worker.md) for implementation, or the [Reviewer](roles/reviewer.md) for independent checks. Each output has one writer at a time. When the owner checks their own work, label it a self-check. If independence is required and unavailable, report the gap.
 
-For ordinary edits, expect a short proposal and one pause for related changes. For a detailed assessment, explicitly invoke [plan-assessment](skills/plan-assessment/SKILL.md). This skill is required in every full installation. Its use is opt-in. Approve the assessment to receive a link to the saved plan and a copyable start instruction. Implementation waits until you ask to start. Without native skills, supply the skill body as instructions on explicit request. Saving and linking require a writable destination and a link the user can open.
+For ordinary requested edits, expect a short preview followed by the work and local checks. Host permission prompts still apply. For a detailed assessment, explicitly invoke [plan-assessment](skills/plan-assessment/SKILL.md). This skill is required in every full installation. Its use is opt-in. Approve the assessment to receive a link to the saved plan and a copyable start instruction. Implementation waits until you ask to start. Without native skills, supply the skill body as instructions on explicit request. Saving and linking require a writable destination and a link the user can open.
 
 ## Client mappings
 
